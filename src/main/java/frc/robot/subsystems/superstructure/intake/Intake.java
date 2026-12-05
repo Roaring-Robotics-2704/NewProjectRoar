@@ -27,10 +27,6 @@ public class Intake extends SubsystemBase {
             ).finallyDo(this::stopIntake);
     }
 
-    public Command armUp() {
-        return Commands.run(() -> )
-    }
-
     @Override
     public void periodic() {
     }

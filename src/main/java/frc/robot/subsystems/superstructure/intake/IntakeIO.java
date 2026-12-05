@@ -15,9 +15,6 @@ public interface IntakeIO {
         public MutVoltage rollerAppliedVoltage = Volts.mutable(0);
         public MutCurrent rollerCurrentDraw = Amps.mutable(0);
         public MutAngularVelocity rollerVelocity = RotationsPerSecond.mutable(0);
-        public MutVoltage armAppliedVoltage = Volts.mutable(0);
-        public MutCurrent armCurrentDraw = Amps.mutable(0);
-        public MutAngularVelocity armVelocity = RotationsPerSecond.mutable(0);
 
     }
 
