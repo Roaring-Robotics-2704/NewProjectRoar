@@ -21,6 +21,8 @@ public class RobotContainer {
 
     private final Drive drive;
     private final Turret turret;
+    // private final Intake intake;
+    // private final Indexer indexer;
     private final CommandXboxController controller = new CommandXboxController(0);
 
     public RobotContainer() {
