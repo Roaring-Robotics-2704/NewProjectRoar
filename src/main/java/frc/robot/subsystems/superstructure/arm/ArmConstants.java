@@ -10,11 +10,10 @@ public class ArmConstants {
 
     public static final int ARM_CURRENT_LIMIT = 10;
 
-    public final DutyCycleEncoder encoder = new DutyCycleEncoder(0);
-    public final PIDController pid = new PIDController (1.5, 0.0, 0.1);
-    public final ArmFeedforward feedforward = new ArmFeedforward(0.0, 0.4, 0.0); // check these values, relocate if needed
+    public static final DutyCycleEncoder encoder = new DutyCycleEncoder(0);
+    public static final PIDController pid = new PIDController (1.5, 0.0, 0.1);
+    public static final ArmFeedforward feedforward = new ArmFeedforward(0.0, 0.4, 0.0); // check these values, relocate if needed
 
-    public double targetRadians = 0.0;
-    public final double minRadians = Math.toRadians(0);
-    public final double maxRadians = Math.toRadians(0.65);
+    public static final double minRadians = Math.toRadians(0);
+    public static final double maxRadians = Math.toRadians(0.65); // a little less than 45deg
 }

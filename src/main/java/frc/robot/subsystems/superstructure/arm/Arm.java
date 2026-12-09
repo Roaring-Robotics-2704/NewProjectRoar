@@ -1,29 +1,24 @@
 package frc.robot.subsystems.superstructure.arm;
 
-import static edu.wpi.first.units.Units.*;
+import org.littletonrobotics.junction.Logger;
 
-import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.controller.ArmFeedforward;
-import edu.wpi.first.math.controller.PIDController;
-import edu.wpi.first.wpilibj.DutyCycleEncoder;
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.subsystems.superstructure.arm.ArmConstants.*;
 
 public class Arm extends SubsystemBase{
     private final ArmIO armIO;
+    private final ArmIOInputsAutoLogged inputs = new ArmIOInputsAutoLogged();
 
     public Arm(ArmIO armIO) {
         this.armIO = armIO;
     }
 
     public double getRadians() {
-        return encoder.get() * 2.0 * Math.PI;
+        return ArmConstants.encoder.get() * 2.0 * Math.PI;
     }
 
     public void setTargetAngle(double radians) {
-       targetRadians = MathUtil.clamp(radians, minRadians, maxRadians); // three errors here with target radians minradians and maxradians
+        armIO.setTargetAngle(radians);
     }
 
     public Command moveToAngleCommand(double radians) {
@@ -36,5 +31,7 @@ public class Arm extends SubsystemBase{
 
     @Override
     public void periodic() {
+        armIO.updateInputs(inputs);
+        Logger.processInputs("Arm", inputs);
     }
 }
