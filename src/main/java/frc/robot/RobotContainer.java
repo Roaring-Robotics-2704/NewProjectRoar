@@ -2,6 +2,8 @@ package frc.robot;
 
 import static edu.wpi.first.units.Units.Volts;
 
+import frc.robot.subsystems.superstructure.arm.ArmConstants.*;
+
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -14,6 +16,10 @@ import frc.robot.subsystems.drive.GyroIO;
 import frc.robot.subsystems.drive.GyroIONavX;
 import frc.robot.subsystems.drive.ModuleIO;
 import frc.robot.subsystems.drive.ModuleIOSpark;
+import frc.robot.subsystems.superstructure.arm.Arm;
+import frc.robot.subsystems.superstructure.arm.ArmConstants;
+import frc.robot.subsystems.superstructure.arm.ArmIOReal;
+import frc.robot.subsystems.superstructure.arm.ArmIOSim;
 import frc.robot.subsystems.superstructure.indexer.Indexer;
 import frc.robot.subsystems.superstructure.indexer.IndexerIOReal;
 import frc.robot.subsystems.superstructure.indexer.IndexerIOSim;
@@ -31,6 +37,7 @@ public class RobotContainer {
     private final Turret turret;
     private final Indexer indexer;
     private final Intake intake;
+    private final Arm arm;
     private final CommandXboxController controller = new CommandXboxController(0);
 
     public RobotContainer() {
@@ -79,6 +86,13 @@ public class RobotContainer {
                     new IntakeIOSim());
         };
 
+        arm = switch (Constants.currentMode) {
+            case REAL -> new Arm(
+                    new ArmIOReal());
+            case SIM, REPLAY -> new Arm(
+                    new ArmIOSim());
+        };
+
         configureButtonBindings();
     }
 
@@ -108,6 +122,9 @@ public class RobotContainer {
                 .ignoringDisable(true));
 
         //controller.rightTrigger().onTrue()
+        
+        controller.a().onTrue(arm.moveToAngleCommand(ArmConstants.maxRadians));
+        controller.b().onTrue(arm.moveToAngleCommand(ArmConstants.minRadians));
     }
 
     public Command getAutonomousCommand() {
