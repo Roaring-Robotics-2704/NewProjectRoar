@@ -104,7 +104,7 @@ public class TurretIOReal implements TurretIO {
         
         
 
-        hoodAngleMotor = new SparkMax(TurretConstants.TURRET_AIM_MOTOR_CAN_ID, MotorType.kBrushless);
+        hoodAngleMotor = new SparkMax(TurretConstants.HOOD_ANGLE_MOTOR_CAN_ID, MotorType.kBrushless);
 
         hoodAngleMotorConfig = new SparkMaxConfig();
         hoodAngleMotorConfig.smartCurrentLimit(TurretConstants.HOOD_ANGLE_MOTOR_CAN_ID);

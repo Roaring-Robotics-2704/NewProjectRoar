@@ -43,7 +43,7 @@ public class DriveConstants {
     public static final int pigeonCanId = 9;
 
     // Front left module
-    public static final int frontLeftDriveCanId = 16;
+    public static final int frontLeftDriveCanId = 7;
     public static final int frontLeftTurnCanId = 8;
 
     // Back left module
