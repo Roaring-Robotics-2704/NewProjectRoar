@@ -14,7 +14,6 @@ import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
-import frc.robot.subsystems.superstructure.indexer.IndexerConstants.*;
 import frc.robot.subsystems.superstructure.turret.TurretConstants;
 import frc.robot.util.SparkUtil;
 

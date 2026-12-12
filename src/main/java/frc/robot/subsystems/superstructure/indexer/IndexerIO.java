@@ -2,9 +2,6 @@ package frc.robot.subsystems.superstructure.indexer;
 
 import org.littletonrobotics.junction.AutoLog;
 
-import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.config.SparkMaxConfig;
-
 import static edu.wpi.first.units.Units.Amps;
 import edu.wpi.first.units.measure.MutCurrent;
 import edu.wpi.first.units.measure.MutTemperature;

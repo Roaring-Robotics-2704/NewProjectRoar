@@ -1,5 +1,9 @@
 package frc.robot;
 
+import static edu.wpi.first.units.Units.Volts;
+
+import frc.robot.subsystems.superstructure.arm.ArmConstants.*;
+
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -12,6 +16,16 @@ import frc.robot.subsystems.drive.GyroIO;
 import frc.robot.subsystems.drive.GyroIONavX;
 import frc.robot.subsystems.drive.ModuleIO;
 import frc.robot.subsystems.drive.ModuleIOSpark;
+import frc.robot.subsystems.superstructure.arm.Arm;
+import frc.robot.subsystems.superstructure.arm.ArmConstants;
+import frc.robot.subsystems.superstructure.arm.ArmIOReal;
+import frc.robot.subsystems.superstructure.arm.ArmIOSim;
+import frc.robot.subsystems.superstructure.indexer.Indexer;
+import frc.robot.subsystems.superstructure.indexer.IndexerIOReal;
+import frc.robot.subsystems.superstructure.indexer.IndexerIOSim;
+import frc.robot.subsystems.superstructure.intake.Intake;
+import frc.robot.subsystems.superstructure.intake.IntakeIOReal;
+import frc.robot.subsystems.superstructure.intake.IntakeIOSim;
 import frc.robot.subsystems.superstructure.turret.Turret;
 import frc.robot.subsystems.superstructure.turret.TurretIOReal;
 import frc.robot.subsystems.superstructure.turret.TurretIOSim;
@@ -21,6 +35,9 @@ public class RobotContainer {
 
     private final Drive drive;
     private final Turret turret;
+    private final Indexer indexer;
+    private final Intake intake;
+    private final Arm arm;
     private final CommandXboxController controller = new CommandXboxController(0);
 
     public RobotContainer() {
@@ -55,6 +72,27 @@ public class RobotContainer {
                     new TurretIOSim());
         };
 
+        indexer = switch (Constants.currentMode) {
+            case REAL -> new Indexer(
+                    new IndexerIOReal());
+            case SIM, REPLAY -> new Indexer(
+                    new IndexerIOSim());
+        };
+
+        intake = switch (Constants.currentMode) {
+            case REAL -> new Intake(
+                    new IntakeIOReal());
+            case SIM, REPLAY -> new Intake(
+                    new IntakeIOSim());
+        };
+
+        arm = switch (Constants.currentMode) {
+            case REAL -> new Arm(
+                    new ArmIOReal());
+            case SIM, REPLAY -> new Arm(
+                    new ArmIOSim());
+        };
+
         configureButtonBindings();
     }
 
@@ -82,6 +120,11 @@ public class RobotContainer {
                 () -> drive.resetOdometry(new Pose2d(drive.getPose().getTranslation(), new Rotation2d())),
                 drive)
                 .ignoringDisable(true));
+
+        //controller.rightTrigger().onTrue()
+        
+        controller.a().onTrue(arm.moveToAngleCommand(ArmConstants.maxRadians));
+        controller.b().onTrue(arm.moveToAngleCommand(ArmConstants.minRadians));
     }
 
     public Command getAutonomousCommand() {
